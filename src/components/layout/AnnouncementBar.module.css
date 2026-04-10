@@ -1,0 +1,30 @@
+.bar {
+  background: var(--color-stone-900);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+}
+
+.text {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-gold-100);
+  text-align: center;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.text strong {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .text {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}

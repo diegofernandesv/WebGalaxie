@@ -1,0 +1,161 @@
+.section {
+  background: var(--color-stone-700);
+  padding: 64px 16px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Heading row */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-family: 'PP Fragment Serif', serif;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--color-gold-300);
+  letter-spacing: -0.32px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.subtitle {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--color-gold-300);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Reviews grid */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Single review */
+.reviewItem {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reviewerRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.reviewerNameGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviewerName {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-gold-100);
+  letter-spacing: -0.16px;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.reviewerLine {
+  display: none; /* hidden on mobile */
+  height: 1px;
+  width: 128px;
+}
+
+.reviewerSource {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-stone-400);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.reviewText {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-gold-100);
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* ── Desktop ── */
+@media (min-width: 1024px) {
+  .section {
+    padding: 164px;
+    border-bottom: 2px solid var(--color-gold-300);
+  }
+
+  .inner {
+    gap: 36px;
+  }
+
+  /* Title + subtitle side-by-side */
+  .heading {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .title {
+    font-size: 48px;
+    flex-shrink: 0;
+    width: 226px;
+  }
+
+  .subtitle {
+    width: 523px;
+    flex-shrink: 0;
+  }
+
+  /* Two-column reviews */
+  .grid {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* Left column: Danny + Andric stacked */
+  .colLeft {
+    width: 523px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* Right column: Genezaret full height */
+  .colRight {
+    width: 523px;
+  }
+
+  .reviewText {
+    font-size: 18px;
+  }
+
+  .reviewerLine {
+    display: block;
+  }
+}

@@ -1,0 +1,537 @@
+/* ── PP Fragment Fonts ─────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'PP Fragment';
+  font-style: normal;
+  font-weight: 300;
+  src: local('PP Fragment Glare Light'), url('/fonts/PPFragment-GlareLight.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment';
+  font-style: normal;
+  font-weight: 400;
+  src: local('PP Fragment Glare Regular'), url('/fonts/PPFragment-GlareRegular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment';
+  font-style: normal;
+  font-weight: 800;
+  src: local('PP Fragment Glare ExtraBold'), url('/fonts/PPFragment-GlareExtraBold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment Sans';
+  font-style: normal;
+  font-weight: 300;
+  src: local('PP Fragment Sans Light'), url('/fonts/PPFragment-SansLight.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: local('PP Fragment Sans Regular'), url('/fonts/PPFragment-SansRegular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment Sans';
+  font-style: normal;
+  font-weight: 800;
+  src: local('PP Fragment Sans ExtraBold'), url('/fonts/PPFragment-SansExtraBold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment Serif';
+  font-style: normal;
+  font-weight: 300;
+  src: local('PP Fragment Serif Light'), url('/fonts/PPFragment-SerifLight.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment Serif';
+  font-style: normal;
+  font-weight: 400;
+  src: local('PP Fragment Serif Regular'), url('/fonts/PPFragment-SerifRegular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment Serif';
+  font-style: normal;
+  font-weight: 800;
+  src: local('PP Fragment Serif ExtraBold'), url('/fonts/PPFragment-SerifExtraBold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'PP Fragment Text';
+  font-style: normal;
+  font-weight: 400;
+  src: local('PP Fragment Text Regular'), url('/fonts/PPFragment-TextRegular.woff') format('woff');
+}
+
+/* ── Global Tokens ─────────────────────────────────────────────── */
+
+:root {
+
+  /* Color Primitives — Green */
+  --color-green-950: #1e2820;
+  --color-green-900: #2a3326;
+  --color-green-800: #3a4632;
+  --color-green-700: #4a5942;
+  --color-green-600: #5c6d52;
+  --color-green-500: #718762;
+  --color-green-400: #8fa384;
+  --color-green-300: #aebfa6;
+  --color-green-200: #ccd6c8;
+  --color-green-100: #e8ede6;
+  --color-green-50:  #f4f7f3;
+
+  /* Color Primitives — Gold */
+  --color-gold-900: #7a4c10;
+  --color-gold-800: #a8640e;
+  --color-gold-700: #c8822a;
+  --color-gold-600: #d9a050;
+  --color-gold-500: #e8bc7a;
+  --color-gold-400: #f2d0a0;
+  --color-gold-300: #fee6c4;
+  --color-gold-200: #fff0da;
+  --color-gold-100: #fff7ee;
+  --color-gold-50:  #fffcf8;
+
+  /* Color Primitives — Stone */
+  --color-stone-900: #241e18;
+  --color-stone-800: #3c3428;
+  --color-stone-700: #564a3a;
+  --color-stone-600: #726250;
+  --color-stone-500: #907e6c;
+  --color-stone-400: #b0a090;
+  --color-stone-300: #cec4b8;
+  --color-stone-200: #e4ddd4;
+  --color-stone-100: #f2ede8;
+  --color-stone-50:  #faf8f6;
+
+  /* Color Primitives — Cream */
+  --color-cream-warm:      #fdf8f0;
+  --color-cream-ivory:     #f8f3ea;
+  --color-cream-linen:     #f0e8dc;
+  --color-cream-parchment: #e8ddd0;
+
+  /* Color Primitives — Terracotta */
+  --color-terracotta-700: #7a2e1e;
+  --color-terracotta-600: #a03c28;
+  --color-terracotta-500: #c05a40;
+  --color-terracotta-400: #d87e68;
+  --color-terracotta-200: #f4d4ca;
+  --color-terracotta-100: #faeee8;
+
+  /* Color Primitives — Teal */
+  --color-teal-800: #162822;
+  --color-teal-700: #1e3c34;
+  --color-teal-600: #2c5448;
+  --color-teal-500: #3e7066;
+  --color-teal-300: #8cbcb4;
+  --color-teal-100: #daf0ec;
+
+  /* Color Primitives — Base */
+  --color-white: #ffffff;
+  --color-black: #0a0806;
+
+  /* Typography — Font Families */
+  --font-heading:  'PP Fragment', serif;
+  --font-display:  'PP Fragment', serif;
+  --font-sans:     'PP Fragment Sans', sans-serif;
+  --font-serif:    'PP Fragment Serif', serif;
+  --font-text:     'PP Fragment Text', serif;
+  --font-mono:     'DM Mono', ui-monospace, monospace;
+  --font-dm-sans:  'DM Sans', sans-serif;
+
+  /* Typography — Font Weights */
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Typography — Font Sizes */
+  --font-size-2xs: 10px;
+  --font-size-xs:  11px;
+  --font-size-sm:  12px;
+  --font-size-md:  14px;
+  --font-size-lg:  16px;
+  --font-size-xl:  18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 28px;
+  --font-size-5xl: 32px;
+  --font-size-6xl: 40px;
+  --font-size-7xl: 48px;
+  --font-size-8xl: 56px;
+  --font-size-9xl: 64px;
+  --font-size-10xl: 80px;
+
+  /* Typography — Line Heights (all auto per design) */
+  --line-height-none:    auto;
+  --line-height-tight:   auto;
+  --line-height-snug:    auto;
+  --line-height-normal:  auto;
+  --line-height-relaxed: auto;
+  --line-height-loose:   auto;
+
+  /* Typography — Letter Spacing */
+  --letter-spacing-tighter: -0.03em;
+  --letter-spacing-tight:   -0.02em;
+  --letter-spacing-snug:    -0.01em;
+  --letter-spacing-normal:  0em;
+  --letter-spacing-wide:    0.02em;
+  --letter-spacing-wider:   0.06em;
+  --letter-spacing-widest:  0.12em;
+
+  /* Spacing */
+  --space-0:    0px;
+  --space-px:   1px;
+  --space-0-5:  2px;
+  --space-1:    4px;
+  --space-1-5:  6px;
+  --space-2:    8px;
+  --space-2-5:  10px;
+  --space-3:    12px;
+  --space-3-5:  14px;
+  --space-4:    16px;
+  --space-5:    20px;
+  --space-6:    24px;
+  --space-7:    28px;
+  --space-8:    32px;
+  --space-9:    36px;
+  --space-10:   40px;
+  --space-11:   44px;
+  --space-12:   48px;
+  --space-14:   56px;
+  --space-16:   64px;
+  --space-18:   72px;
+  --space-20:   80px;
+  --space-24:   96px;
+  --space-28:   112px;
+  --space-32:   128px;
+  --space-36:   144px;
+  --space-40:   160px;
+  --space-48:   192px;
+  --space-56:   224px;
+  --space-64:   256px;
+
+  /* Border Radius */
+  --radius-none: 0px;
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-3xl:  24px;
+  --radius-full: 9999px;
+
+  /* Border Width */
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+
+  /* Shadows */
+  --shadow-xs:    0 1px 2px rgba(36,30,24,0.07);
+  --shadow-sm:    0 2px 8px rgba(36,30,24,0.09), 0 1px 2px rgba(36,30,24,0.06);
+  --shadow-md:    0 4px 16px rgba(36,30,24,0.11), 0 2px 4px rgba(36,30,24,0.07);
+  --shadow-lg:    0 8px 32px rgba(36,30,24,0.13), 0 4px 8px rgba(36,30,24,0.07);
+  --shadow-xl:    0 16px 48px rgba(36,30,24,0.15), 0 8px 16px rgba(36,30,24,0.08);
+  --shadow-inner: inset 0 2px 4px rgba(36,30,24,0.08);
+
+  /* Sizing — Icons */
+  --size-icon-xs:  12px;
+  --size-icon-sm:  14px;
+  --size-icon-md:  16px;
+  --size-icon-lg:  20px;
+  --size-icon-xl:  24px;
+  --size-icon-2xl: 32px;
+
+  /* Sizing — Components */
+  --size-input-sm:   32px;
+  --size-input-md:   40px;
+  --size-input-lg:   48px;
+  --size-button-sm:  32px;
+  --size-button-md:  40px;
+  --size-button-lg:  52px;
+  --size-avatar-sm:  28px;
+  --size-avatar-md:  36px;
+  --size-avatar-lg:  48px;
+  --size-navbar:     64px;
+  --size-sidebar:    240px;
+
+  /* Transitions — Duration */
+  --duration-instant: 80ms;
+  --duration-fast:    150ms;
+  --duration-normal:  220ms;
+  --duration-slow:    350ms;
+  --duration-slower:  500ms;
+
+  /* Transitions — Easing */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.22, 0.68, 0, 1.2);
+
+  /* Z-Index */
+  --z-below:    -1;
+  --z-base:      0;
+  --z-above:     1;
+  --z-dropdown: 10;
+  --z-sticky:   20;
+  --z-overlay:  30;
+  --z-modal:    40;
+  --z-tooltip:  50;
+  --z-toast:    60;
+
+  /* ── Light Theme Semantic Tokens ─────────────────────────────── */
+
+  /* Backgrounds */
+  --bg-page:         #FDF8F0;
+  --bg-surface:      #faf8f6;
+  --bg-card:         #f8f3ea;
+  --bg-card-alt:     #f0e8dc;
+  --bg-input:        #e8ddd0;
+  --bg-overlay:      rgba(36,30,24,0.55);
+  --bg-inverse:      #2a3326;
+  --bg-brand:        #4a5942;
+  --bg-brand-subtle: #e8ede6;
+  --bg-accent:       #fee6c4;
+  --bg-accent-subtle:#fff7ee;
+
+  /* Text */
+  --text-primary:     #241e18;
+  --text-secondary:   #726250;
+  --text-tertiary:    #b0a090;
+  --text-disabled:    #cec4b8;
+  --text-inverse:     #fff7ee;
+  --text-on-brand:    #fee6c4;
+  --text-on-accent:   #241e18;
+  --text-link:        #3e7066;
+  --text-link-hover:  #4a5942;
+  --text-link-visited:#2c5448;
+
+  /* Borders */
+  --border-default:     #e4ddd4;
+  --border-subtle:      #f2ede8;
+  --border-strong:      #cec4b8;
+  --border-brand:       #4a5942;
+  --border-accent:      #e8bc7a;
+  --border-input:       #e4ddd4;
+  --border-input-hover: #cec4b8;
+  --border-input-focus: #4a5942;
+
+  /* Actions */
+  --action-primary-bg:         #4a5942;
+  --action-primary-bg-hover:   #5c6d52;
+  --action-primary-bg-active:  #3a4632;
+  --action-primary-text:       #fee6c4;
+  --action-secondary-bg:       #d9a050;
+  --action-secondary-bg-hover: #c8822a;
+  --action-secondary-text:     #241e18;
+  --action-ghost-text:         #4a5942;
+  --action-ghost-text-hover:   #3a4632;
+  --action-ghost-border:       #4a5942;
+  --action-destructive-bg:     #a03c28;
+  --action-destructive-text:   #ffffff;
+
+  /* Status */
+  --status-success-bg:     #e8ede6;
+  --status-success-text:   #3a4632;
+  --status-success-border: #aebfa6;
+  --status-warning-bg:     #fff7ee;
+  --status-warning-text:   #a8640e;
+  --status-warning-border: #f2d0a0;
+  --status-error-bg:       #faeee8;
+  --status-error-text:     #7a2e1e;
+  --status-error-border:   #d87e68;
+  --status-info-bg:        #daf0ec;
+  --status-info-text:      #1e3c34;
+  --status-info-border:    #8cbcb4;
+}
+
+/* ── Dark Theme Semantic Tokens ──────────────────────────────────── */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Backgrounds */
+    --bg-page:         #FDF8F0;
+    --bg-surface:      #2a3326;
+    --bg-card:         #3a4632;
+    --bg-card-alt:     rgba(58,70,50,0.7);
+    --bg-input:        #2a3326;
+    --bg-overlay:      rgba(10,12,8,0.72);
+    --bg-inverse:      #fdf8f0;
+    --bg-brand:        #3a4632;
+    --bg-brand-subtle: #2a3326;
+    --bg-accent:       rgba(217,160,80,0.15);
+    --bg-accent-subtle:rgba(217,160,80,0.08);
+
+    /* Text */
+    --text-primary:     #fff7ee;
+    --text-secondary:   #fee6c4;
+    --text-tertiary:    #b0a090;
+    --text-disabled:    #5c6d52;
+    --text-inverse:     #241e18;
+    --text-on-brand:    #fee6c4;
+    --text-on-accent:   #241e18;
+    --text-link:        #8cbcb4;
+    --text-link-hover:  #fee6c4;
+    --text-link-visited:#8cbcb4;
+
+    /* Borders */
+    --border-default:     #4a5942;
+    --border-subtle:      #3a4632;
+    --border-strong:      #5c6d52;
+    --border-brand:       #d9a050;
+    --border-accent:      #f2d0a0;
+    --border-input:       #4a5942;
+    --border-input-hover: #5c6d52;
+    --border-input-focus: #d9a050;
+
+    /* Actions */
+    --action-primary-bg:         #d9a050;
+    --action-primary-bg-hover:   #e8bc7a;
+    --action-primary-bg-active:  #c8822a;
+    --action-primary-text:       #241e18;
+    --action-secondary-bg:       #4a5942;
+    --action-secondary-bg-hover: #5c6d52;
+    --action-secondary-text:     #fee6c4;
+    --action-ghost-text:         #fee6c4;
+    --action-ghost-text-hover:   #fff0da;
+    --action-ghost-border:       #5c6d52;
+    --action-destructive-bg:     #a03c28;
+    --action-destructive-text:   #ffffff;
+
+    /* Status */
+    --status-success-bg:     rgba(74,89,66,0.3);
+    --status-success-text:   #aebfa6;
+    --status-success-border: #5c6d52;
+    --status-warning-bg:     rgba(200,130,42,0.15);
+    --status-warning-text:   #f2d0a0;
+    --status-warning-border: #d9a050;
+    --status-error-bg:       rgba(160,60,40,0.2);
+    --status-error-text:     #d87e68;
+    --status-error-border:   #a03c28;
+    --status-info-bg:        rgba(44,84,72,0.3);
+    --status-info-text:      #8cbcb4;
+    --status-info-border:    #2c5448;
+  }
+}
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Headings — PP Fragment ────────────────────────────────────── */
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: var(--font-weight-regular);
+  line-height: auto;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: var(--font-weight-regular);
+  line-height: auto;
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-snug);
+  line-height: auto;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-snug);
+  line-height: auto;
+}
+
+h5 {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: auto;
+}
+
+h6 {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  line-height: auto;
+}
+
+/* ── Base Elements ─────────────────────────────────────────────── */
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+a:hover  { color: var(--text-link-hover); }
+a:visited { color: var(--text-link-visited); }
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: var(--border-width-1) solid var(--border-input);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-default);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--border-input-hover);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--border-input-focus);
+}

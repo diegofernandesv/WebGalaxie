@@ -1,0 +1,136 @@
+.footer {
+  background: var(--color-green-700);
+  padding: 36px 16px 48px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brandName {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-cream-warm);
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Nav */
+.navLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  list-style: none;
+}
+
+.navLink {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-cream-warm);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.navLink:hover { color: var(--color-green-300); }
+.navLink.active  { color: var(--color-green-300); }
+
+/* Contact block */
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contactText {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-gold-100);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.contactText strong { font-weight: 600; }
+
+.social {
+  display: flex;
+  gap: 24px;
+}
+
+.socialLink {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-gold-100);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.socialLink:hover { color: var(--color-green-300); }
+
+.copyright {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-gold-100);
+  margin: 0;
+}
+
+.address {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-gold-100);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Desktop ── */
+@media (min-width: 1024px) {
+  .footer {
+    padding: 64px 249px 64px 228px;
+  }
+
+  /* Single row: [brand + nav]  ···gap-125···  [contact] */
+  .inner {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 125px;
+  }
+
+  /* Left group: brand + nav with gap-100px between them */
+  .leftGroup {
+    display: flex;
+    gap: 100px;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+
+  /* Right contact column */
+  .contact {
+    width: 434px;
+    flex-shrink: 0;
+    gap: 30px;
+  }
+}

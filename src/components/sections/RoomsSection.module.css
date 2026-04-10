@@ -1,0 +1,78 @@
+.section {
+  background: var(--bg-page);
+  padding: 80px 16px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-family: 'PP Fragment Serif', serif;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--color-stone-400);
+  letter-spacing: -0.32px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Mobile: single column stack */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.col {
+  display: contents; /* flat on mobile — cards flow in document order */
+}
+
+/* ── Desktop ── */
+@media (min-width: 1024px) {
+  .section {
+    padding: 164px;
+  }
+
+  .header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .title {
+    font-size: 48px;
+    max-width: 651px;
+  }
+
+  /* Two explicit flex columns, 16px gap between them */
+  .grid {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+  }
+
+  /* Right column is staggered 162px down to match the Figma offset */
+  .colRight {
+    margin-top: 162px;
+  }
+}
