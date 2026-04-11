@@ -96,7 +96,7 @@ export default function RoomsSection() {
       <div className={styles.inner}>
         <div className={styles.header} ref={headerRef}>
           <h2 className={styles.title}>HABITACIONES DESTACADAS</h2>
-          <Button href="#habitaciones" variant="primary" size="sm">
+          <Button href="/habitaciones" variant="primary" size="sm">
             Ver todas las habitaciones
           </Button>
         </div>

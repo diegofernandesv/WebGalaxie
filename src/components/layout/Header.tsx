@@ -10,7 +10,7 @@ const imgChevronDown = "/assets/1a12e7c629694ae02690c743c97508ebc2824cbc.svg";
 
 const navLinks = [
   { label: "Home", href: "#", active: true },
-  { label: "Habitaciones", href: "#habitaciones" },
+  { label: "Habitaciones", href: "/habitaciones" },
   { label: "Servicios", href: "#servicios" },
   { label: "Info", href: "#info" },
   { label: "Contacto", href: "#contacto" },
