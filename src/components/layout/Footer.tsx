@@ -1,6 +1,6 @@
 import styles from "./Footer.module.css";
 
-const imgLogo = "http://localhost:3845/assets/a8c66ad735423735f2a67c0cc0d337c2d72afdd0.png";
+const imgLogo = "/assets/a8c66ad735423735f2a67c0cc0d337c2d72afdd0.png";
 
 const navLinks = [
   { label: "Home", href: "#", active: true },

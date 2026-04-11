@@ -5,7 +5,7 @@ import styles from "./HeroSection.module.css";
 import Button from "../ui/Button";
 import { gsap } from "@/lib/gsap";
 
-const imgHero = "http://localhost:3845/assets/0911218bbbef7f5855e17e91812b9d47353f403a.png";
+const imgHero = "/assets/0911218bbbef7f5855e17e91812b9d47353f403a.png";
 
 export default function HeroSection() {
   const titleRef = useRef<HTMLHeadingElement>(null);

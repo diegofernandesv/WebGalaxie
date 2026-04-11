@@ -1,7 +1,7 @@
 import styles from "./RoomCard.module.css";
 import Button from "../ui/Button";
 
-const imgPersonIcon = "http://localhost:3845/assets/939d199d2821a0ab2ffc1fdc91af5d2f963dedae.svg";
+const imgPersonIcon = "/assets/939d199d2821a0ab2ffc1fdc91af5d2f963dedae.svg";
 
 export interface RoomData {
   id: number;

@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import styles from "./ReviewsSection.module.css";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const imgLine1 = "http://localhost:3845/assets/469a4d7ec15604441e0ab9bd8b7ccd203421219f.svg";
-const imgLine2 = "http://localhost:3845/assets/688f15f7d30d54977d51071ea770d1d2668e0205.svg";
-const imgLine3 = "http://localhost:3845/assets/bdc33c84f400e4e213e31e48352ab1630f78e3fa.svg";
+const imgLine1 = "/assets/469a4d7ec15604441e0ab9bd8b7ccd203421219f.svg";
+const imgLine2 = "/assets/688f15f7d30d54977d51071ea770d1d2668e0205.svg";
+const imgLine3 = "/assets/bdc33c84f400e4e213e31e48352ab1630f78e3fa.svg";
 
 interface Review {
   id: number;

@@ -5,7 +5,7 @@ import styles from "./PurposesSection.module.css";
 import Button from "../ui/Button";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const imgArrowForward = "http://localhost:3845/assets/2b261001876eb84d8b4688daaf468d7a052763a6.svg";
+const imgArrowForward = "/assets/2b261001876eb84d8b4688daaf468d7a052763a6.svg";
 
 // Each purpose has its own image for the hover preview
 // imageLeft: horizontal position of the hover preview relative to the list container.
@@ -14,19 +14,19 @@ const purposes = [
   {
     id: 1,
     label: "Para turismo urbano",
-    image: "http://localhost:3845/assets/18b1da5f9641a96e57f1e2b33ae322c237bd782f.png",
+    image: "/assets/18b1da5f9641a96e57f1e2b33ae322c237bd782f.png",
     imageLeft: 663,
   },
   {
     id: 2,
     label: "Para diligencias y trámites",
-    image: "http://localhost:3845/assets/76c49e855ee34bdc160afed583a1c465938a48ee.png",
+    image: "/assets/76c49e855ee34bdc160afed583a1c465938a48ee.png",
     imageLeft: 743,
   },
   {
     id: 3,
     label: "Para viajes de negocio",
-    image: "http://localhost:3845/assets/33b2b3f33c5fb6f8d98a45769bd795bf57447af7.png",
+    image: "/assets/33b2b3f33c5fb6f8d98a45769bd795bf57447af7.png",
     imageLeft: 583,
   },
 ];

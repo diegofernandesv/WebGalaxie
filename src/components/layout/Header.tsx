@@ -4,9 +4,9 @@ import { useState } from "react";
 import styles from "./Header.module.css";
 import Button from "../ui/Button";
 
-const imgLogo = "http://localhost:3845/assets/a8c66ad735423735f2a67c0cc0d337c2d72afdd0.png";
-const imgLanguage = "http://localhost:3845/assets/b5cb8f46366502f3c228b88f72bbb3d7bfba1e3b.svg";
-const imgChevronDown = "http://localhost:3845/assets/1a12e7c629694ae02690c743c97508ebc2824cbc.svg";
+const imgLogo = "/assets/a8c66ad735423735f2a67c0cc0d337c2d72afdd0.png";
+const imgLanguage = "/assets/b5cb8f46366502f3c228b88f72bbb3d7bfba1e3b.svg";
+const imgChevronDown = "/assets/1a12e7c629694ae02690c743c97508ebc2824cbc.svg";
 
 const navLinks = [
   { label: "Home", href: "#", active: true },

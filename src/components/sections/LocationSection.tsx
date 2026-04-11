@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import styles from "./LocationSection.module.css";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const imgLocation = "http://localhost:3845/assets/76c49e855ee34bdc160afed583a1c465938a48ee.png";
-const imgMapVector = "http://localhost:3845/assets/c9818123ad39a85d21b422e870381d3fe7ff1833.svg";
+const imgLocation = "/assets/76c49e855ee34bdc160afed583a1c465938a48ee.png";
+const imgMapVector = "/assets/c9818123ad39a85d21b422e870381d3fe7ff1833.svg";
 
 export default function LocationSection() {
   const textRef = useRef<HTMLDivElement>(null);

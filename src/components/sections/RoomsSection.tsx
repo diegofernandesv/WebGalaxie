@@ -6,7 +6,7 @@ import Button from "../ui/Button";
 import RoomCard, { type RoomData } from "./RoomCard";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const imgRoom = "http://localhost:3845/assets/0911218bbbef7f5855e17e91812b9d47353f403a.png";
+const imgRoom = "/assets/0911218bbbef7f5855e17e91812b9d47353f403a.png";
 
 const rooms: RoomData[] = [
   {

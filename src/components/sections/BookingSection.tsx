@@ -5,7 +5,7 @@ import styles from "./BookingSection.module.css";
 import Button from "../ui/Button";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const imgBooking = "http://localhost:3845/assets/33b2b3f33c5fb6f8d98a45769bd795bf57447af7.png";
+const imgBooking = "/assets/33b2b3f33c5fb6f8d98a45769bd795bf57447af7.png";
 
 export default function BookingSection() {
   const textRef = useRef<HTMLDivElement>(null);
