@@ -1,4 +1,4 @@
-/* ── Page wrapper ── */
+/* ── Page ── */
 .page {
   display: flex;
   flex-direction: column;
@@ -6,193 +6,221 @@
   background: var(--bg-page);
 }
 
-/* ── Hero — mirrors HeroSection exactly ── */
-.hero {
-  position: relative;
-  background: var(--color-stone-900);
-  border-bottom: 2px solid var(--color-gold-300);
-  min-height: 520px;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
+.main {
+  flex: 1;
+  padding: 64px 16px 100px;
 }
 
-.heroImageWrapper {
-  position: absolute;
-  inset: 0;
-}
-
-.heroImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-.heroOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(36, 30, 24, 0.92) 0%,
-    rgba(36, 30, 24, 0.50) 55%,
-    rgba(36, 30, 24, 0.15) 100%
-  );
-}
-
-.heroContent {
-  position: relative;
-  z-index: 1;
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 64px 16px 64px;
+  gap: 48px;
 }
 
-.heroLabel {
-  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-stone-400);
+/* ── Page header ── */
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--color-stone-300);
 }
 
-.heroTitle {
+.pageTitle {
   font-family: 'PP Fragment Serif', serif;
   font-size: 32px;
   font-weight: 400;
-  color: var(--color-gold-100);
+  color: var(--color-stone-400);
   letter-spacing: -0.32px;
   line-height: 1.1;
   margin: 0;
-  text-transform: uppercase;
 }
 
-.heroSubtitle {
+.pageSubtitle {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 16px;
   font-weight: 400;
-  color: var(--color-gold-100);
-  max-width: 420px;
+  color: var(--color-stone-500);
   line-height: 1.5;
   margin: 0;
 }
 
-.heroStats {
+/* ── Filter panel ── */
+.filterPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-stone-300);
+  background: var(--color-gold-100);
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+}
+
+.filterGroupLabel {
   display: flex;
   align-items: center;
-  gap: 24px;
-  margin-top: 8px;
-  flex-wrap: wrap;
-}
-
-.heroStat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.heroStatValue {
+  gap: 7px;
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 22px;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--color-gold-300);
-  letter-spacing: -0.3px;
-}
-
-.heroStatLabel {
-  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 12px;
-  font-weight: 400;
-  color: rgba(255, 248, 240, 0.65);
-}
-
-.heroStatDivider {
-  width: 1px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.2);
-  flex-shrink: 0;
-}
-
-/* ── Main ── */
-.main {
-  flex: 1;
-  background: var(--bg-page);
-  padding: 64px 16px 80px;
-}
-
-.inner {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  max-width: 1440px;
-  margin: 0 auto;
-}
-
-/* ── Filter bar ── */
-.filterBar {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.filterLabel {
-  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-stone-500);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--color-stone-500);
+}
+
+.filterGroupLabel .ms {
+  font-size: 16px;
+  color: var(--color-stone-400);
+}
+
+/* ── Dividers ── */
+.filterDivider {
+  height: 1px;
+  background: var(--color-stone-200);
   margin: 0;
 }
 
-.filterPills {
+.filterColDivider {
+  display: none; /* only shown on desktop */
+}
+
+/* ── Type segmented control ── */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1.5px solid var(--color-stone-300);
+}
+
+.seg {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-stone-600);
+  background: transparent;
+  border: none;
+  border-right: 1.5px solid var(--color-stone-300);
+  padding: 12px 10px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+
+.seg:last-child {
+  border-right: none;
+}
+
+.seg:hover:not(.segActive) {
+  background: var(--color-stone-100);
+  color: var(--color-stone-900);
+}
+
+.segActive {
+  background: var(--color-stone-900);
+  color: var(--color-gold-300);
+}
+
+.segCount {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+/* ── Guests + price icon grid ── */
+.filterRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.iconGrid {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-/* Pills match Button component radius */
-.pill {
-  display: inline-flex;
+.iconBtn {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-stone-700);
-  background: transparent;
+  gap: 4px;
+  padding: 12px 16px;
   border: 1.5px solid var(--color-stone-300);
-  border-radius: 64px;
-  padding: 8px 20px;
+  background: transparent;
   cursor: pointer;
-  letter-spacing: -0.1px;
   transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  min-width: 72px;
 }
 
-.pill:hover {
-  border-color: var(--color-stone-500);
-  color: var(--color-stone-900);
+.iconBtn .ms {
+  font-size: 22px;
+  color: var(--color-stone-500);
+  transition: color 150ms ease;
 }
 
-.pillActive {
+.iconBtn:hover:not(.iconBtnActive) {
+  background: var(--color-stone-100);
+  border-color: var(--color-stone-400);
+}
+
+.iconBtn:hover:not(.iconBtnActive) .ms {
+  color: var(--color-stone-700);
+}
+
+.iconBtnActive {
   background: var(--color-stone-900);
-  color: var(--color-gold-300);
   border-color: var(--color-stone-900);
 }
 
-.pillActive:hover {
-  background: var(--color-stone-700);
-  border-color: var(--color-stone-700);
-  color: var(--color-gold-100);
+.iconBtnActive .ms {
+  color: var(--color-gold-300);
 }
 
-.pillCount {
+.iconBtnLabel {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-stone-700);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.iconBtnActive .iconBtnLabel {
+  color: var(--color-gold-300);
+}
+
+.iconBtnSub {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 11px;
-  font-weight: 700;
-  opacity: 0.65;
+  font-weight: 400;
+  color: var(--color-stone-400);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.iconBtnActive .iconBtnSub {
+  color: rgba(254, 230, 196, 0.7);
+}
+
+/* ── Result bar ── */
+.resultBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .resultCount {
@@ -201,16 +229,123 @@
   font-weight: 400;
   color: var(--color-stone-500);
   margin: 0;
+  flex-shrink: 0;
 }
 
-/* ── Grid — single col mobile, then 2-col, then 3-col desktop ── */
+.resultCount strong {
+  color: var(--color-stone-900);
+  font-weight: 700;
+}
+
+.activeChips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Active filter chip — dismissible */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-stone-900);
+  background: var(--color-gold-300);
+  border: none;
+  border-radius: 64px;
+  padding: 5px 12px 5px 14px;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.chip .ms {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.chip:hover {
+  background: var(--color-gold-400);
+}
+
+.clearAll {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-stone-500);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+  transition: color 150ms ease;
+}
+
+.clearAll:hover {
+  color: var(--color-stone-900);
+}
+
+/* ── Grid ── */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
 }
 
-/* ── CTA Banner — mirrors BookingSection treatment ── */
+/* ── Empty state ── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 80px 24px;
+  border: 1px solid var(--color-stone-200);
+  background: var(--color-gold-100);
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  color: var(--color-stone-300);
+}
+
+.emptyTitle {
+  font-family: 'PP Fragment Serif', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--color-stone-400);
+  margin: 0;
+}
+
+.emptyBody {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 15px;
+  color: var(--color-stone-400);
+  margin: 0;
+}
+
+.emptyBtn {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-stone-900);
+  background: var(--color-gold-300);
+  border: none;
+  border-radius: 64px;
+  padding: 10px 24px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 150ms ease;
+}
+
+.emptyBtn:hover {
+  background: var(--color-gold-400);
+}
+
+/* ── CTA Banner ── */
 .ctaBanner {
   background: var(--color-green-700);
   padding: 48px 24px;
@@ -230,7 +365,6 @@
   font-size: 28px;
   font-weight: 400;
   color: var(--color-gold-200);
-  text-transform: uppercase;
   letter-spacing: -0.3px;
   line-height: 1.1;
   margin: 0;
@@ -277,55 +411,37 @@
 }
 
 @media (min-width: 1024px) {
-  .hero {
-    min-height: 815px;
-  }
-
-  .heroContent {
-    padding: 0 164px 120px;
-    max-width: 1440px;
-    gap: 12px;
-  }
-
-  .heroTitle {
-    font-size: 48px;
-    max-width: 640px;
-  }
-
-  .heroSubtitle {
-    font-size: 18px;
-    max-width: 520px;
-  }
-
   .main {
     padding: 80px 164px 120px;
   }
 
   .inner {
     max-width: 100%;
-    gap: 56px;
+    gap: 52px;
   }
 
-  .filterBar {
+  .pageTitle {
+    font-size: 48px;
+  }
+
+  /* Filter panel — two-row layout on desktop */
+  .filterGroup {
+    padding: 28px 32px;
+  }
+
+  .filterRow {
     flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    border-bottom: 1px solid var(--color-stone-300);
-    padding-bottom: 24px;
   }
 
-  .filterLabel {
-    flex-shrink: 0;
-  }
-
-  .filterPills {
+  .filterRow .filterGroup {
     flex: 1;
-    justify-content: center;
   }
 
-  .resultCount {
+  .filterColDivider {
+    display: block;
+    width: 1px;
+    background: var(--color-stone-200);
+    align-self: stretch;
     flex-shrink: 0;
   }
 

@@ -6,14 +6,13 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import RoomListingCard, { type RoomListing } from "@/components/sections/RoomListingCard";
 import styles from "./page.module.css";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 
 /* ── Images ── */
-const imgHero = "/assets/0911218bbbef7f5855e17e91812b9d47353f403a.png";
-const imgRoom = "/assets/0911218bbbef7f5855e17e91812b9d47353f403a.png";
-const imgCity = "/assets/76c49e855ee34bdc160afed583a1c465938a48ee.png";
+const imgRoom     = "/assets/0911218bbbef7f5855e17e91812b9d47353f403a.png";
+const imgCity     = "/assets/76c49e855ee34bdc160afed583a1c465938a48ee.png";
 const imgExterior = "/assets/33b2b3f33c5fb6f8d98a45769bd795bf57447af7.png";
-const imgUrban = "/assets/18b1da5f9641a96e57f1e2b33ae322c237bd782f.png";
+const imgUrban    = "/assets/18b1da5f9641a96e57f1e2b33ae322c237bd782f.png";
 
 /* ── Room data ── */
 const rooms: RoomListing[] = [
@@ -157,151 +156,248 @@ const rooms: RoomListing[] = [
   },
 ];
 
-const filterOptions = [
-  { key: "all", label: "Todas" },
-  { key: "individual", label: "Individual" },
-  { key: "deluxe", label: "Deluxe" },
-  { key: "suite", label: "Suite" },
-  { key: "familiar", label: "Familiar" },
-] as const;
+/* ── Filter types ── */
+type CategoryKey = "all" | "individual" | "deluxe" | "suite" | "familiar";
+type GuestsKey   = "any" | "1" | "2" | "3" | "4+";
+type PriceKey    = "any" | "budget" | "mid" | "premium";
 
-type FilterKey = (typeof filterOptions)[number]["key"];
+const categoryOptions: { key: CategoryKey; label: string }[] = [
+  { key: "all",        label: "Todas" },
+  { key: "individual", label: "Individual" },
+  { key: "deluxe",     label: "Deluxe" },
+  { key: "suite",      label: "Suite" },
+  { key: "familiar",   label: "Familiar" },
+];
+
+const guestOptions: { key: GuestsKey; label: string; icon: string }[] = [
+  { key: "any", label: "Cualquiera", icon: "groups" },
+  { key: "1",   label: "1 persona",  icon: "person" },
+  { key: "2",   label: "2 personas", icon: "group" },
+  { key: "3",   label: "3 personas", icon: "group_add" },
+  { key: "4+",  label: "4+ personas",icon: "groups" },
+];
+
+const priceOptions: { key: PriceKey; label: string; sublabel: string; icon: string }[] = [
+  { key: "any",     label: "Cualquier precio", sublabel: "",           icon: "sell" },
+  { key: "budget",  label: "Económico",         sublabel: "$45 – $70",  icon: "payments" },
+  { key: "mid",     label: "Confort",            sublabel: "$70 – $110", icon: "credit_card" },
+  { key: "premium", label: "Premium",            sublabel: "$110+",      icon: "diamond" },
+];
+
+function matchesPrice(room: RoomListing, key: PriceKey): boolean {
+  if (key === "any")     return true;
+  if (key === "budget")  return room.pricePerNight <= 70;
+  if (key === "mid")     return room.pricePerNight > 70 && room.pricePerNight <= 110;
+  if (key === "premium") return room.pricePerNight > 110;
+  return true;
+}
+
+function matchesGuests(room: RoomListing, key: GuestsKey): boolean {
+  if (key === "any") return true;
+  if (key === "4+")  return room.capacity >= 4;
+  return room.capacity >= parseInt(key);
+}
 
 export default function HabitacionesPage() {
-  const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
+  const [category, setCategory] = useState<CategoryKey>("all");
+  const [guests,   setGuests]   = useState<GuestsKey>("any");
+  const [price,    setPrice]    = useState<PriceKey>("any");
 
-  const heroRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
+  const gridRef   = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
 
-  const filtered =
-    activeFilter === "all" ? rooms : rooms.filter((r) => r.category === activeFilter);
+  /* ── filtering ── */
+  const filtered = rooms.filter(
+    (r) =>
+      (category === "all" || r.category === category) &&
+      matchesGuests(r, guests) &&
+      matchesPrice(r, price)
+  );
 
+  const hasActiveFilters = category !== "all" || guests !== "any" || price !== "any";
+
+  function clearAll() {
+    setCategory("all");
+    setGuests("any");
+    setPrice("any");
+  }
+
+  /* active chip labels */
+  const activeChips: { label: string; clear: () => void }[] = [];
+  if (category !== "all") activeChips.push({ label: categoryOptions.find(o => o.key === category)!.label,  clear: () => setCategory("all") });
+  if (guests   !== "any") activeChips.push({ label: guestOptions.find(o => o.key === guests)!.label,       clear: () => setGuests("any") });
+  if (price    !== "any") activeChips.push({ label: priceOptions.find(o => o.key === price)!.label,        clear: () => setPrice("any") });
+
+  /* ── entrance animation ── */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(heroRef.current!.querySelector("." + styles.heroLabel), {
+      gsap.from(headerRef.current!.children, {
         opacity: 0,
-        y: 20,
-        duration: 0.5,
-      })
-        .from(heroRef.current!.querySelector("." + styles.heroTitle), {
-          opacity: 0,
-          y: 40,
-          duration: 0.8,
-        }, "-=0.3")
-        .from(heroRef.current!.querySelector("." + styles.heroSubtitle), {
-          opacity: 0,
-          y: 20,
-          duration: 0.6,
-        }, "-=0.4")
-        .from(heroRef.current!.querySelector("." + styles.heroStats), {
-          opacity: 0,
-          y: 20,
-          duration: 0.5,
-        }, "-=0.3");
+        y: 30,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+      });
     });
-
-    return () => {
-      ctx.revert();
-      ScrollTrigger.getAll().forEach((t) => t.kill());
-    };
+    return () => ctx.revert();
   }, []);
 
-  // Animate cards when filter changes
+  /* ── animate grid on filter change ── */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!gridRef.current) return;
-
-    const cards = gridRef.current.querySelectorAll("article");
-    gsap.from(cards, {
+    gsap.from(gridRef.current.querySelectorAll("article"), {
       opacity: 0,
-      y: 30,
-      duration: 0.5,
-      stagger: 0.07,
+      y: 24,
+      duration: 0.45,
+      stagger: 0.06,
       ease: "power3.out",
     });
-  }, [activeFilter]);
+  }, [category, guests, price]);
 
   return (
     <div className={styles.page}>
       <AnnouncementBar />
       <Header />
 
-      {/* ── Hero ── */}
-      <div className={styles.hero} ref={heroRef}>
-        <div className={styles.heroImageWrapper}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imgHero} alt="" className={styles.heroImage} />
-          <div className={styles.heroOverlay} />
-        </div>
-        <div className={styles.heroContent}>
-          <span className={styles.heroLabel}>Hotel Grand Galaxie · Caracas</span>
-          <h1 className={styles.heroTitle}>Habitaciones &amp; Suites</h1>
-          <p className={styles.heroSubtitle}>
-            Descubre el espacio perfecto para tu estadía. Cada habitación está
-            diseñada para ofrecerte confort, privacidad y la mejor ubicación en
-            el corazón de Caracas.
-          </p>
-          <div className={styles.heroStats}>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatValue}>7</span>
-              <span className={styles.heroStatLabel}>Tipos de habitación</span>
-            </div>
-            <div className={styles.heroStatDivider} />
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatValue}>4.8★</span>
-              <span className={styles.heroStatLabel}>Calificación promedio</span>
-            </div>
-            <div className={styles.heroStatDivider} />
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatValue}>24h</span>
-              <span className={styles.heroStatLabel}>Servicio y atención</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Main content ── */}
       <main className={styles.main}>
         <div className={styles.inner}>
 
-          {/* Filter bar */}
-          <div className={styles.filterBar}>
-            <p className={styles.filterLabel}>Filtrar por tipo:</p>
-            <div className={styles.filterPills}>
-              {filterOptions.map((opt) => (
-                <button
-                  key={opt.key}
-                  className={`${styles.pill} ${activeFilter === opt.key ? styles.pillActive : ""}`}
-                  onClick={() => setActiveFilter(opt.key)}
-                >
-                  {opt.label}
-                  {opt.key !== "all" && (
-                    <span className={styles.pillCount}>
-                      {rooms.filter((r) => r.category === opt.key).length}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-            <p className={styles.resultCount}>
-              {filtered.length} {filtered.length === 1 ? "habitación" : "habitaciones"}
+          {/* ── Page header ── */}
+          <div className={styles.pageHeader} ref={headerRef}>
+            <h1 className={styles.pageTitle}>HABITACIONES &amp; SUITES</h1>
+            <p className={styles.pageSubtitle}>
+              Encuentra la habitación perfecta para tu estadía en el corazón de Caracas.
             </p>
           </div>
 
-          {/* Grid */}
-          <div className={styles.grid} ref={gridRef}>
-            {filtered.map((room) => (
-              <RoomListingCard key={room.id} room={room} />
-            ))}
+          {/* ── Filter panel ── */}
+          <div className={styles.filterPanel}>
+
+            {/* Row 1 — Type */}
+            <div className={styles.filterGroup}>
+              <span className={styles.filterGroupLabel}>
+                <span className="ms" aria-hidden>category</span>
+                Tipo de habitación
+              </span>
+              <div className={styles.segmented}>
+                {categoryOptions.map((opt) => (
+                  <button
+                    key={opt.key}
+                    className={`${styles.seg} ${category === opt.key ? styles.segActive : ""}`}
+                    onClick={() => setCategory(opt.key)}
+                  >
+                    {opt.label}
+                    {opt.key !== "all" && (
+                      <span className={styles.segCount}>
+                        {rooms.filter(r => r.category === opt.key).length}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.filterDivider} />
+
+            {/* Row 2 — Guests + Price side by side */}
+            <div className={styles.filterRow}>
+              <div className={styles.filterGroup}>
+                <span className={styles.filterGroupLabel}>
+                  <span className="ms" aria-hidden>person</span>
+                  Huéspedes
+                </span>
+                <div className={styles.iconGrid}>
+                  {guestOptions.map((opt) => (
+                    <button
+                      key={opt.key}
+                      className={`${styles.iconBtn} ${guests === opt.key ? styles.iconBtnActive : ""}`}
+                      onClick={() => setGuests(opt.key)}
+                      aria-label={opt.label}
+                    >
+                      <span className="ms" aria-hidden>{opt.icon}</span>
+                      <span className={styles.iconBtnLabel}>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className={styles.filterColDivider} />
+
+              <div className={styles.filterGroup}>
+                <span className={styles.filterGroupLabel}>
+                  <span className="ms" aria-hidden>sell</span>
+                  Presupuesto
+                </span>
+                <div className={styles.iconGrid}>
+                  {priceOptions.map((opt) => (
+                    <button
+                      key={opt.key}
+                      className={`${styles.iconBtn} ${price === opt.key ? styles.iconBtnActive : ""}`}
+                      onClick={() => setPrice(opt.key)}
+                      aria-label={opt.label}
+                    >
+                      <span className="ms" aria-hidden>{opt.icon}</span>
+                      <span className={styles.iconBtnLabel}>{opt.label}</span>
+                      {opt.sublabel && (
+                        <span className={styles.iconBtnSub}>{opt.sublabel}</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          {/* CTA banner */}
+          {/* ── Active chips + result count ── */}
+          <div className={styles.resultBar}>
+            <p className={styles.resultCount}>
+              <strong>{filtered.length}</strong>{" "}
+              {filtered.length === 1 ? "habitación" : "habitaciones"}
+            </p>
+            {hasActiveFilters && (
+              <div className={styles.activeChips}>
+                {activeChips.map((chip) => (
+                  <button
+                    key={chip.label}
+                    className={styles.chip}
+                    onClick={chip.clear}
+                  >
+                    {chip.label}
+                    <span className="ms" aria-hidden>close</span>
+                  </button>
+                ))}
+                <button className={styles.clearAll} onClick={clearAll}>
+                  Limpiar todo
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* ── Grid ── */}
+          {filtered.length > 0 ? (
+            <div className={styles.grid} ref={gridRef}>
+              {filtered.map((room) => (
+                <RoomListingCard key={room.id} room={room} />
+              ))}
+            </div>
+          ) : (
+            <div className={styles.empty}>
+              <span className={`ms ${styles.emptyIcon}`}>search_off</span>
+              <p className={styles.emptyTitle}>Sin resultados</p>
+              <p className={styles.emptyBody}>Prueba ajustando los filtros.</p>
+              <button className={styles.emptyBtn} onClick={clearAll}>
+                Ver todas las habitaciones
+              </button>
+            </div>
+          )}
+
+          {/* ── CTA banner ── */}
           <div className={styles.ctaBanner}>
             <div className={styles.ctaText}>
-              <h2 className={styles.ctaTitle}>¿No encuentras lo que buscas?</h2>
+              <h2 className={styles.ctaTitle}>¿NO ENCUENTRAS LO QUE BUSCAS?</h2>
               <p className={styles.ctaBody}>
                 Contáctanos directamente por WhatsApp y te ayudamos a encontrar
                 la opción perfecta para tu estadía.
@@ -313,7 +409,7 @@ export default function HabitacionesPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
               Contactar por WhatsApp
