@@ -9,23 +9,26 @@
 .main {
   flex: 1;
   padding: 64px 16px 100px;
-}
-
-.inner {
   max-width: 1440px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
+  width: 100%;
 }
 
 /* ── Page header ── */
 .pageHeader {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-bottom: 48px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 40px;
   border-bottom: 1px solid var(--color-stone-300);
+  margin-bottom: 48px;
+}
+
+.pageHeaderText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .pageTitle {
@@ -40,187 +43,213 @@
 
 .pageSubtitle {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--color-stone-500);
   line-height: 1.5;
   margin: 0;
 }
 
-/* ── Filter panel ── */
-.filterPanel {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+/* Mobile filter toggle — shown only on mobile */
+.mobileFilterToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-stone-900);
+  background: var(--color-gold-200);
+  border: 1.5px solid var(--color-stone-300);
+  padding: 9px 18px;
+  border-radius: 64px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 150ms ease;
+}
+
+.mobileFilterToggle .ms {
+  font-size: 18px;
+}
+
+.mobileFilterToggle:hover {
+  background: var(--color-gold-300);
+}
+
+.mobileFilterBadge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-stone-900);
+}
+
+/* Mobile drawer */
+.mobileDrawer {
+  margin-bottom: 32px;
   border: 1px solid var(--color-stone-300);
   background: var(--color-gold-100);
 }
 
-.filterGroup {
+/* ── Layout: sidebar + content ── */
+.layout {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px;
+  gap: 32px;
 }
 
-.filterGroupLabel {
+/* ── Sidebar ── */
+.sidebarWrapper {
+  display: none; /* hidden on mobile — we use the drawer instead */
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarHeader {
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--color-stone-200);
+}
+
+.sidebarTitle {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-stone-500);
+}
+
+.clearAll {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-stone-500);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+  transition: color 150ms ease;
+}
+
+.clearAll:hover {
+  color: var(--color-stone-900);
+}
+
+.filterSection {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filterSectionTitle {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-stone-500);
-}
-
-.filterGroupLabel .ms {
-  font-size: 16px;
   color: var(--color-stone-400);
+  margin: 0 0 8px;
 }
 
-/* ── Dividers ── */
-.filterDivider {
-  height: 1px;
-  background: var(--color-stone-200);
+.filterList {
+  list-style: none;
+  padding: 0;
   margin: 0;
-}
-
-.filterColDivider {
-  display: none; /* only shown on desktop */
-}
-
-/* ── Type segmented control ── */
-.segmented {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  border: 1.5px solid var(--color-stone-300);
+  flex-direction: column;
+  gap: 2px;
 }
 
-.seg {
-  flex: 1;
-  min-width: 0;
+.filterItem {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 130ms ease;
+}
+
+.filterItem:hover:not(.filterItemActive) {
+  background: var(--color-stone-100);
+}
+
+.filterItemActive {
+  background: var(--color-stone-900);
+}
+
+.filterItemLabel {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 14px;
-  font-weight: 600;
-  color: var(--color-stone-600);
-  background: transparent;
-  border: none;
-  border-right: 1.5px solid var(--color-stone-300);
-  padding: 12px 10px;
-  cursor: pointer;
-  transition: background 150ms ease, color 150ms ease;
-  white-space: nowrap;
-}
-
-.seg:last-child {
-  border-right: none;
-}
-
-.seg:hover:not(.segActive) {
-  background: var(--color-stone-100);
-  color: var(--color-stone-900);
-}
-
-.segActive {
-  background: var(--color-stone-900);
-  color: var(--color-gold-300);
-}
-
-.segCount {
-  font-size: 11px;
-  font-weight: 700;
-  opacity: 0.6;
-}
-
-/* ── Guests + price icon grid ── */
-.filterRow {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.iconGrid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.iconBtn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 16px;
-  border: 1.5px solid var(--color-stone-300);
-  background: transparent;
-  cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
-  min-width: 72px;
-}
-
-.iconBtn .ms {
-  font-size: 22px;
-  color: var(--color-stone-500);
-  transition: color 150ms ease;
-}
-
-.iconBtn:hover:not(.iconBtnActive) {
-  background: var(--color-stone-100);
-  border-color: var(--color-stone-400);
-}
-
-.iconBtn:hover:not(.iconBtnActive) .ms {
+  font-weight: 500;
   color: var(--color-stone-700);
+  transition: color 130ms ease;
 }
 
-.iconBtnActive {
-  background: var(--color-stone-900);
-  border-color: var(--color-stone-900);
-}
-
-.iconBtnActive .ms {
+.filterItemActive .filterItemLabel {
   color: var(--color-gold-300);
+  font-weight: 600;
 }
 
-.iconBtnLabel {
+.filterItemCount {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 12px;
-  font-weight: 600;
-  color: var(--color-stone-700);
-  white-space: nowrap;
-  transition: color 150ms ease;
-}
-
-.iconBtnActive .iconBtnLabel {
-  color: var(--color-gold-300);
-}
-
-.iconBtnSub {
-  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 11px;
   font-weight: 400;
   color: var(--color-stone-400);
-  white-space: nowrap;
-  transition: color 150ms ease;
+  transition: color 130ms ease;
 }
 
-.iconBtnActive .iconBtnSub {
-  color: rgba(254, 230, 196, 0.7);
+.filterItemActive .filterItemCount {
+  color: var(--color-gold-500);
 }
 
-/* ── Result bar ── */
+.filterItemSub {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-stone-400);
+  transition: color 130ms ease;
+}
+
+.filterItemActive .filterItemSub {
+  color: var(--color-gold-500);
+}
+
+.sidebarDivider {
+  height: 1px;
+  background: var(--color-stone-200);
+  margin: 0 20px;
+}
+
+/* ── Content (right side) ── */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+/* Result bar */
 .resultBar {
   display: flex;
   align-items: center;
   gap: 16px;
-  flex-wrap: wrap;
 }
 
 .resultCount {
@@ -229,7 +258,6 @@
   font-weight: 400;
   color: var(--color-stone-500);
   margin: 0;
-  flex-shrink: 0;
 }
 
 .resultCount strong {
@@ -237,40 +265,10 @@
   font-weight: 700;
 }
 
-.activeChips {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* Active filter chip — dismissible */
-.chip {
+.clearAllInline {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-stone-900);
-  background: var(--color-gold-300);
-  border: none;
-  border-radius: 64px;
-  padding: 5px 12px 5px 14px;
-  cursor: pointer;
-  transition: background 150ms ease;
-}
-
-.chip .ms {
-  font-size: 14px;
-  opacity: 0.7;
-}
-
-.chip:hover {
-  background: var(--color-gold-400);
-}
-
-.clearAll {
+  gap: 4px;
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 13px;
   font-weight: 500;
@@ -278,13 +276,15 @@
   background: none;
   border: none;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   padding: 0;
   transition: color 150ms ease;
 }
 
-.clearAll:hover {
+.clearAllInline .ms {
+  font-size: 14px;
+}
+
+.clearAllInline:hover {
   color: var(--color-stone-900);
 }
 
@@ -348,21 +348,21 @@
 /* ── CTA Banner ── */
 .ctaBanner {
   background: var(--color-green-700);
-  padding: 48px 24px;
+  padding: 40px 28px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .ctaText {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .ctaTitle {
   font-family: 'PP Fragment Serif', serif;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 400;
   color: var(--color-gold-200);
   letter-spacing: -0.3px;
@@ -372,24 +372,23 @@
 
 .ctaBody {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
   color: rgba(255, 240, 218, 0.75);
   line-height: 1.55;
   margin: 0;
-  max-width: 520px;
 }
 
 .ctaWhatsapp {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--color-stone-900);
   background: var(--color-gold-300);
-  padding: 12px 28px;
+  padding: 11px 24px;
   border-radius: 64px;
   text-decoration: none;
   align-self: flex-start;
@@ -403,67 +402,66 @@
   color: var(--color-stone-900);
 }
 
-/* ── Desktop ── */
+/* ── 2-col grid on medium screens ── */
 @media (min-width: 640px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* ── Desktop: sidebar layout ── */
 @media (min-width: 1024px) {
   .main {
     padding: 80px 164px 120px;
-  }
-
-  .inner {
-    max-width: 100%;
-    gap: 52px;
   }
 
   .pageTitle {
     font-size: 48px;
   }
 
-  /* Filter panel — two-row layout on desktop */
-  .filterGroup {
-    padding: 28px 32px;
+  /* Hide mobile toggle, show sidebar */
+  .mobileFilterToggle {
+    display: none;
   }
 
-  .filterRow {
+  .mobileDrawer {
+    display: none;
+  }
+
+  .layout {
     flex-direction: row;
+    align-items: flex-start;
+    gap: 48px;
   }
 
-  .filterRow .filterGroup {
-    flex: 1;
-  }
-
-  .filterColDivider {
+  /* Sticky sidebar */
+  .sidebarWrapper {
     display: block;
-    width: 1px;
-    background: var(--color-stone-200);
-    align-self: stretch;
     flex-shrink: 0;
+    width: 220px;
+    position: sticky;
+    top: 24px;
+    border: 1px solid var(--color-stone-300);
+    background: var(--color-gold-100);
   }
 
+  /* Only 2 columns on the right to keep cards large */
   .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .ctaBanner {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 64px;
+    padding: 48px;
   }
 
   .ctaTitle {
-    font-size: 40px;
+    font-size: 28px;
   }
 
   .ctaWhatsapp {
     flex-shrink: 0;
-    font-size: 16px;
-    padding: 14px 32px;
   }
 }

@@ -14,7 +14,6 @@ const imgCity     = "/assets/76c49e855ee34bdc160afed583a1c465938a48ee.png";
 const imgExterior = "/assets/33b2b3f33c5fb6f8d98a45769bd795bf57447af7.png";
 const imgUrban    = "/assets/18b1da5f9641a96e57f1e2b33ae322c237bd782f.png";
 
-/* ── Room data ── */
 const rooms: RoomListing[] = [
   {
     id: 1,
@@ -29,8 +28,7 @@ const rooms: RoomListing[] = [
     rating: 4.6,
     reviewCount: 38,
     size: 18,
-    description:
-      "Habitación cómoda y funcional, ideal para viajeros solos en visita de negocios o turismo. Ambiente tranquilo con todos los servicios esenciales.",
+    description: "Habitación cómoda y funcional, ideal para viajeros solos en visita de negocios o turismo.",
     amenities: ["wifi", "tv", "ac", "shower"],
     highlights: ["Agua potable de ozono incluida", "Servicio 24h"],
     images: [imgRoom, imgCity],
@@ -48,8 +46,7 @@ const rooms: RoomListing[] = [
     rating: 4.8,
     reviewCount: 112,
     size: 28,
-    description:
-      "Habitación matrimonial con cama Queen convertible en dos camas individuales. Baño privado, TV 43\" y nevera. La opción más popular del hotel.",
+    description: "Habitación matrimonial con cama Queen convertible en dos camas individuales. Baño privado, TV 43\" y nevera.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge"],
     highlights: ["Cama convertible en 2 individuales", "WiFi de alta velocidad"],
     images: [imgRoom, imgExterior, imgCity],
@@ -67,8 +64,7 @@ const rooms: RoomListing[] = [
     rating: 4.9,
     reviewCount: 76,
     size: 32,
-    description:
-      "Nuestra habitación Deluxe con cama King ofrece mayor espacio y comodidad. Perfecta para parejas que buscan una estadía más lujosa.",
+    description: "Nuestra habitación Deluxe con cama King ofrece mayor espacio y comodidad. Perfecta para parejas.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge", "coffee"],
     highlights: ["Cama king size premium", "Cafetera Nespresso"],
     images: [imgExterior, imgRoom],
@@ -86,8 +82,7 @@ const rooms: RoomListing[] = [
     rating: 4.7,
     reviewCount: 54,
     size: 36,
-    description:
-      "Espaciosa habitación con tres camas individuales, ideal para grupos o familias. Amplio baño privado y zona de trabajo.",
+    description: "Espaciosa habitación con tres camas individuales, ideal para grupos o familias.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge"],
     highlights: ["3 camas individuales", "Zona de trabajo incluida"],
     images: [imgCity, imgRoom, imgUrban],
@@ -105,8 +100,7 @@ const rooms: RoomListing[] = [
     rating: 4.9,
     reviewCount: 89,
     size: 42,
-    description:
-      "Suite con sala de estar separada, cama king y sofá cama. Perfecta para estancias prolongadas o quienes buscan mayor privacidad y espacio.",
+    description: "Suite con sala de estar separada, cama king y sofá cama. Perfecta para estancias prolongadas.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge", "coffee", "breakfast"],
     highlights: ["Sala de estar privada", "Desayuno incluido"],
     images: [imgUrban, imgExterior, imgRoom],
@@ -124,8 +118,7 @@ const rooms: RoomListing[] = [
     rating: 5.0,
     reviewCount: 42,
     size: 56,
-    description:
-      "Suite de lujo con zona de trabajo ejecutiva, cama king y dos camas individuales. Ideal para ejecutivos y familias que requieren espacio y confort premium.",
+    description: "Suite de lujo con zona de trabajo ejecutiva, cama king y dos camas individuales.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge", "coffee", "breakfast"],
     highlights: ["Zona ejecutiva con escritorio", "Servicio de habitación prioritario", "Desayuno incluido"],
     images: [imgExterior, imgUrban, imgCity],
@@ -143,20 +136,13 @@ const rooms: RoomListing[] = [
     rating: 5.0,
     reviewCount: 18,
     size: 85,
-    description:
-      "Nuestra suite más exclusiva. Dos habitaciones, sala comedor, vista panorámica y atención personalizada. La experiencia definitiva en Hotel Grand Galaxie.",
+    description: "Nuestra suite más exclusiva. Dos habitaciones, sala comedor, vista panorámica y atención personalizada.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge", "coffee", "breakfast"],
-    highlights: [
-      "2 habitaciones independientes",
-      "Sala comedor privada",
-      "Check-in prioritario",
-      "Desayuno y cena incluidos",
-    ],
+    highlights: ["2 habitaciones independientes", "Sala comedor privada", "Check-in prioritario", "Desayuno y cena incluidos"],
     images: [imgCity, imgExterior, imgUrban, imgRoom],
   },
 ];
 
-/* ── Filter types ── */
 type CategoryKey = "all" | "individual" | "deluxe" | "suite" | "familiar";
 type GuestsKey   = "any" | "1" | "2" | "3" | "4+";
 type PriceKey    = "any" | "budget" | "mid" | "premium";
@@ -169,30 +155,29 @@ const categoryOptions: { key: CategoryKey; label: string }[] = [
   { key: "familiar",   label: "Familiar" },
 ];
 
-const guestOptions: { key: GuestsKey; label: string; icon: string }[] = [
-  { key: "any", label: "Cualquiera", icon: "groups" },
-  { key: "1",   label: "1 persona",  icon: "person" },
-  { key: "2",   label: "2 personas", icon: "group" },
-  { key: "3",   label: "3 personas", icon: "group_add" },
-  { key: "4+",  label: "4+ personas",icon: "groups" },
+const guestOptions: { key: GuestsKey; label: string }[] = [
+  { key: "any", label: "Cualquiera" },
+  { key: "1",   label: "1 persona" },
+  { key: "2",   label: "2 personas" },
+  { key: "3",   label: "3 personas" },
+  { key: "4+",  label: "4+ personas" },
 ];
 
-const priceOptions: { key: PriceKey; label: string; sublabel: string; icon: string }[] = [
-  { key: "any",     label: "Cualquier precio", sublabel: "",           icon: "sell" },
-  { key: "budget",  label: "Económico",         sublabel: "$45 – $70",  icon: "payments" },
-  { key: "mid",     label: "Confort",            sublabel: "$70 – $110", icon: "credit_card" },
-  { key: "premium", label: "Premium",            sublabel: "$110+",      icon: "diamond" },
+const priceOptions: { key: PriceKey; label: string; sub: string }[] = [
+  { key: "any",     label: "Cualquier precio", sub: "" },
+  { key: "budget",  label: "Económico",         sub: "$45 – $70" },
+  { key: "mid",     label: "Confort",            sub: "$70 – $110" },
+  { key: "premium", label: "Premium",            sub: "$110+" },
 ];
 
-function matchesPrice(room: RoomListing, key: PriceKey): boolean {
+function matchesPrice(room: RoomListing, key: PriceKey) {
   if (key === "any")     return true;
   if (key === "budget")  return room.pricePerNight <= 70;
   if (key === "mid")     return room.pricePerNight > 70 && room.pricePerNight <= 110;
-  if (key === "premium") return room.pricePerNight > 110;
-  return true;
+  return room.pricePerNight > 110;
 }
 
-function matchesGuests(room: RoomListing, key: GuestsKey): boolean {
+function matchesGuests(room: RoomListing, key: GuestsKey) {
   if (key === "any") return true;
   if (key === "4+")  return room.capacity >= 4;
   return room.capacity >= parseInt(key);
@@ -202,11 +187,10 @@ export default function HabitacionesPage() {
   const [category, setCategory] = useState<CategoryKey>("all");
   const [guests,   setGuests]   = useState<GuestsKey>("any");
   const [price,    setPrice]    = useState<PriceKey>("any");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  const gridRef   = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
-  /* ── filtering ── */
   const filtered = rooms.filter(
     (r) =>
       (category === "all" || r.category === category) &&
@@ -222,39 +206,91 @@ export default function HabitacionesPage() {
     setPrice("any");
   }
 
-  /* active chip labels */
-  const activeChips: { label: string; clear: () => void }[] = [];
-  if (category !== "all") activeChips.push({ label: categoryOptions.find(o => o.key === category)!.label,  clear: () => setCategory("all") });
-  if (guests   !== "any") activeChips.push({ label: guestOptions.find(o => o.key === guests)!.label,       clear: () => setGuests("any") });
-  if (price    !== "any") activeChips.push({ label: priceOptions.find(o => o.key === price)!.label,        clear: () => setPrice("any") });
-
-  /* ── entrance animation ── */
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.from(headerRef.current!.children, {
-        opacity: 0,
-        y: 30,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-
-  /* ── animate grid on filter change ── */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!gridRef.current) return;
     gsap.from(gridRef.current.querySelectorAll("article"), {
       opacity: 0,
-      y: 24,
-      duration: 0.45,
+      y: 20,
+      duration: 0.4,
       stagger: 0.06,
       ease: "power3.out",
     });
   }, [category, guests, price]);
+
+  const sidebar = (
+    <aside className={styles.sidebar}>
+      <div className={styles.sidebarHeader}>
+        <span className={styles.sidebarTitle}>FILTROS</span>
+        {hasActiveFilters && (
+          <button className={styles.clearAll} onClick={clearAll}>
+            Limpiar
+          </button>
+        )}
+      </div>
+
+      {/* Tipo */}
+      <div className={styles.filterSection}>
+        <p className={styles.filterSectionTitle}>Tipo</p>
+        <ul className={styles.filterList}>
+          {categoryOptions.map((opt) => (
+            <li key={opt.key}>
+              <button
+                className={`${styles.filterItem} ${category === opt.key ? styles.filterItemActive : ""}`}
+                onClick={() => { setCategory(opt.key); setMobileFiltersOpen(false); }}
+              >
+                <span className={styles.filterItemLabel}>{opt.label}</span>
+                <span className={styles.filterItemCount}>
+                  {opt.key === "all"
+                    ? rooms.length
+                    : rooms.filter((r) => r.category === opt.key).length}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={styles.sidebarDivider} />
+
+      {/* Huéspedes */}
+      <div className={styles.filterSection}>
+        <p className={styles.filterSectionTitle}>Huéspedes</p>
+        <ul className={styles.filterList}>
+          {guestOptions.map((opt) => (
+            <li key={opt.key}>
+              <button
+                className={`${styles.filterItem} ${guests === opt.key ? styles.filterItemActive : ""}`}
+                onClick={() => { setGuests(opt.key); setMobileFiltersOpen(false); }}
+              >
+                <span className={styles.filterItemLabel}>{opt.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={styles.sidebarDivider} />
+
+      {/* Precio */}
+      <div className={styles.filterSection}>
+        <p className={styles.filterSectionTitle}>Precio</p>
+        <ul className={styles.filterList}>
+          {priceOptions.map((opt) => (
+            <li key={opt.key}>
+              <button
+                className={`${styles.filterItem} ${price === opt.key ? styles.filterItemActive : ""}`}
+                onClick={() => { setPrice(opt.key); setMobileFiltersOpen(false); }}
+              >
+                <span className={styles.filterItemLabel}>{opt.label}</span>
+                {opt.sub && <span className={styles.filterItemSub}>{opt.sub}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  );
 
   return (
     <div className={styles.page}>
@@ -262,160 +298,95 @@ export default function HabitacionesPage() {
       <Header />
 
       <main className={styles.main}>
-        <div className={styles.inner}>
-
-          {/* ── Page header ── */}
-          <div className={styles.pageHeader} ref={headerRef}>
+        {/* ── Page header ── */}
+        <div className={styles.pageHeader}>
+          <div className={styles.pageHeaderText}>
             <h1 className={styles.pageTitle}>HABITACIONES &amp; SUITES</h1>
             <p className={styles.pageSubtitle}>
               Encuentra la habitación perfecta para tu estadía en el corazón de Caracas.
             </p>
           </div>
 
-          {/* ── Filter panel ── */}
-          <div className={styles.filterPanel}>
+          {/* Mobile filter toggle */}
+          <button
+            className={styles.mobileFilterToggle}
+            onClick={() => setMobileFiltersOpen((v) => !v)}
+          >
+            <span className="ms" aria-hidden>tune</span>
+            Filtros
+            {hasActiveFilters && <span className={styles.mobileFilterBadge} />}
+          </button>
+        </div>
 
-            {/* Row 1 — Type */}
-            <div className={styles.filterGroup}>
-              <span className={styles.filterGroupLabel}>
-                <span className="ms" aria-hidden>category</span>
-                Tipo de habitación
-              </span>
-              <div className={styles.segmented}>
-                {categoryOptions.map((opt) => (
-                  <button
-                    key={opt.key}
-                    className={`${styles.seg} ${category === opt.key ? styles.segActive : ""}`}
-                    onClick={() => setCategory(opt.key)}
-                  >
-                    {opt.label}
-                    {opt.key !== "all" && (
-                      <span className={styles.segCount}>
-                        {rooms.filter(r => r.category === opt.key).length}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
+        {/* ── Mobile filter drawer ── */}
+        {mobileFiltersOpen && (
+          <div className={styles.mobileDrawer}>
+            {sidebar}
+          </div>
+        )}
 
-            <div className={styles.filterDivider} />
-
-            {/* Row 2 — Guests + Price side by side */}
-            <div className={styles.filterRow}>
-              <div className={styles.filterGroup}>
-                <span className={styles.filterGroupLabel}>
-                  <span className="ms" aria-hidden>person</span>
-                  Huéspedes
-                </span>
-                <div className={styles.iconGrid}>
-                  {guestOptions.map((opt) => (
-                    <button
-                      key={opt.key}
-                      className={`${styles.iconBtn} ${guests === opt.key ? styles.iconBtnActive : ""}`}
-                      onClick={() => setGuests(opt.key)}
-                      aria-label={opt.label}
-                    >
-                      <span className="ms" aria-hidden>{opt.icon}</span>
-                      <span className={styles.iconBtnLabel}>{opt.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className={styles.filterColDivider} />
-
-              <div className={styles.filterGroup}>
-                <span className={styles.filterGroupLabel}>
-                  <span className="ms" aria-hidden>sell</span>
-                  Presupuesto
-                </span>
-                <div className={styles.iconGrid}>
-                  {priceOptions.map((opt) => (
-                    <button
-                      key={opt.key}
-                      className={`${styles.iconBtn} ${price === opt.key ? styles.iconBtnActive : ""}`}
-                      onClick={() => setPrice(opt.key)}
-                      aria-label={opt.label}
-                    >
-                      <span className="ms" aria-hidden>{opt.icon}</span>
-                      <span className={styles.iconBtnLabel}>{opt.label}</span>
-                      {opt.sublabel && (
-                        <span className={styles.iconBtnSub}>{opt.sublabel}</span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
+        <div className={styles.layout}>
+          {/* ── Desktop sidebar ── */}
+          <div className={styles.sidebarWrapper}>
+            {sidebar}
           </div>
 
-          {/* ── Active chips + result count ── */}
-          <div className={styles.resultBar}>
-            <p className={styles.resultCount}>
-              <strong>{filtered.length}</strong>{" "}
-              {filtered.length === 1 ? "habitación" : "habitaciones"}
-            </p>
-            {hasActiveFilters && (
-              <div className={styles.activeChips}>
-                {activeChips.map((chip) => (
-                  <button
-                    key={chip.label}
-                    className={styles.chip}
-                    onClick={chip.clear}
-                  >
-                    {chip.label}
-                    <span className="ms" aria-hidden>close</span>
-                  </button>
+          {/* ── Content ── */}
+          <div className={styles.content}>
+            {/* Result bar */}
+            <div className={styles.resultBar}>
+              <p className={styles.resultCount}>
+                <strong>{filtered.length}</strong>{" "}
+                {filtered.length === 1 ? "habitación" : "habitaciones"}
+              </p>
+              {hasActiveFilters && (
+                <button className={styles.clearAllInline} onClick={clearAll}>
+                  <span className="ms" aria-hidden>close</span>
+                  Limpiar filtros
+                </button>
+              )}
+            </div>
+
+            {/* Grid */}
+            {filtered.length > 0 ? (
+              <div className={styles.grid} ref={gridRef}>
+                {filtered.map((room) => (
+                  <RoomListingCard key={room.id} room={room} />
                 ))}
-                <button className={styles.clearAll} onClick={clearAll}>
-                  Limpiar todo
+              </div>
+            ) : (
+              <div className={styles.empty}>
+                <span className={`ms ${styles.emptyIcon}`}>search_off</span>
+                <p className={styles.emptyTitle}>Sin resultados</p>
+                <p className={styles.emptyBody}>Prueba con otros filtros.</p>
+                <button className={styles.emptyBtn} onClick={clearAll}>
+                  Ver todas las habitaciones
                 </button>
               </div>
             )}
+
+            {/* CTA banner */}
+            <div className={styles.ctaBanner}>
+              <div className={styles.ctaText}>
+                <h2 className={styles.ctaTitle}>¿NO ENCUENTRAS LO QUE BUSCAS?</h2>
+                <p className={styles.ctaBody}>
+                  Contáctanos directamente por WhatsApp y te ayudamos a encontrar
+                  la opción perfecta para tu estadía.
+                </p>
+              </div>
+              <a
+                href="https://wa.me/584242330508"
+                className={styles.ctaWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Contactar por WhatsApp
+              </a>
+            </div>
           </div>
-
-          {/* ── Grid ── */}
-          {filtered.length > 0 ? (
-            <div className={styles.grid} ref={gridRef}>
-              {filtered.map((room) => (
-                <RoomListingCard key={room.id} room={room} />
-              ))}
-            </div>
-          ) : (
-            <div className={styles.empty}>
-              <span className={`ms ${styles.emptyIcon}`}>search_off</span>
-              <p className={styles.emptyTitle}>Sin resultados</p>
-              <p className={styles.emptyBody}>Prueba ajustando los filtros.</p>
-              <button className={styles.emptyBtn} onClick={clearAll}>
-                Ver todas las habitaciones
-              </button>
-            </div>
-          )}
-
-          {/* ── CTA banner ── */}
-          <div className={styles.ctaBanner}>
-            <div className={styles.ctaText}>
-              <h2 className={styles.ctaTitle}>¿NO ENCUENTRAS LO QUE BUSCAS?</h2>
-              <p className={styles.ctaBody}>
-                Contáctanos directamente por WhatsApp y te ayudamos a encontrar
-                la opción perfecta para tu estadía.
-              </p>
-            </div>
-            <a
-              href="https://wa.me/584242330508"
-              className={styles.ctaWhatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
-              Contactar por WhatsApp
-            </a>
-          </div>
-
         </div>
       </main>
 
