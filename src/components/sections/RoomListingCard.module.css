@@ -141,8 +141,9 @@
 }
 
 .star {
+  font-size: 16px;
   color: var(--color-gold-600);
-  fill: var(--color-gold-600);
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 
 .ratingValue {
@@ -176,7 +177,8 @@
   color: var(--color-stone-600);
 }
 
-.metaItem svg {
+.metaIcon {
+  font-size: 16px;
   color: var(--color-stone-500);
   flex-shrink: 0;
 }
@@ -224,7 +226,8 @@
   border: 1px solid var(--color-stone-300);
 }
 
-.amenity svg {
+.amenityIcon {
+  font-size: 15px;
   flex-shrink: 0;
   color: var(--color-stone-600);
 }
@@ -250,8 +253,10 @@
 }
 
 .highlightIcon {
+  font-size: 14px;
   color: var(--color-stone-500);
   flex-shrink: 0;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 
 /* ── Footer — mirrors homepage RoomCard .footer ── */
