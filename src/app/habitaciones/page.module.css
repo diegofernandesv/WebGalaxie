@@ -6,13 +6,15 @@
   background: var(--bg-page);
 }
 
-/* ── Hero ── */
+/* ── Hero — mirrors HeroSection exactly ── */
 .hero {
   position: relative;
-  min-height: 420px;
+  background: var(--color-stone-900);
+  border-bottom: 2px solid var(--color-gold-300);
+  min-height: 520px;
+  overflow: hidden;
   display: flex;
   align-items: flex-end;
-  overflow: hidden;
 }
 
 .heroImageWrapper {
@@ -24,6 +26,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -31,54 +34,57 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    to bottom,
-    rgba(36, 30, 24, 0.25) 0%,
-    rgba(36, 30, 24, 0.75) 100%
+    to top,
+    rgba(36, 30, 24, 0.92) 0%,
+    rgba(36, 30, 24, 0.50) 55%,
+    rgba(36, 30, 24, 0.15) 100%
   );
 }
 
 .heroContent {
   position: relative;
   z-index: 1;
-  padding: 48px 24px 52px;
-  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 64px 16px 64px;
 }
 
 .heroLabel {
-  display: block;
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-gold-300);
-  margin-bottom: 12px;
+  color: var(--color-stone-400);
 }
 
 .heroTitle {
   font-family: 'PP Fragment Serif', serif;
-  font-size: 40px;
+  font-size: 32px;
   font-weight: 400;
-  color: #fff;
-  letter-spacing: -0.5px;
+  color: var(--color-gold-100);
+  letter-spacing: -0.32px;
   line-height: 1.1;
-  margin: 0 0 16px;
+  margin: 0;
+  text-transform: uppercase;
 }
 
 .heroSubtitle {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 16px;
   font-weight: 400;
-  color: rgba(255, 248, 240, 0.85);
-  line-height: 1.55;
-  margin: 0 0 28px;
-  max-width: 520px;
+  color: var(--color-gold-100);
+  max-width: 420px;
+  line-height: 1.5;
+  margin: 0;
 }
 
 .heroStats {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
 
@@ -100,35 +106,36 @@
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 12px;
   font-weight: 400;
-  color: rgba(255, 248, 240, 0.7);
+  color: rgba(255, 248, 240, 0.65);
 }
 
 .heroStatDivider {
   width: 1px;
   height: 36px;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.2);
   flex-shrink: 0;
 }
 
 /* ── Main ── */
 .main {
   flex: 1;
-  padding: 40px 16px 80px;
+  background: var(--bg-page);
+  padding: 64px 16px 80px;
 }
 
 .inner {
-  max-width: 1320px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 48px;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 /* ── Filter bar ── */
 .filterBar {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .filterLabel {
@@ -136,6 +143,8 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--color-stone-500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   margin: 0;
 }
 
@@ -145,25 +154,27 @@
   gap: 8px;
 }
 
+/* Pills match Button component radius */
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-stone-700);
-  background: var(--color-stone-100);
-  border: 1.5px solid var(--color-stone-200);
-  border-radius: 999px;
-  padding: 8px 18px;
+  background: transparent;
+  border: 1.5px solid var(--color-stone-300);
+  border-radius: 64px;
+  padding: 8px 20px;
   cursor: pointer;
-  transition: all 180ms ease;
+  letter-spacing: -0.1px;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .pill:hover {
-  border-color: var(--color-stone-400);
-  background: var(--color-stone-200);
+  border-color: var(--color-stone-500);
+  color: var(--color-stone-900);
 }
 
 .pillActive {
@@ -173,25 +184,15 @@
 }
 
 .pillActive:hover {
-  background: var(--color-stone-800);
-  border-color: var(--color-stone-800);
+  background: var(--color-stone-700);
+  border-color: var(--color-stone-700);
+  color: var(--color-gold-100);
 }
 
 .pillCount {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
   font-size: 11px;
   font-weight: 700;
-  background: rgba(0, 0, 0, 0.12);
-  color: inherit;
-}
-
-.pillActive .pillCount {
-  background: rgba(255, 230, 196, 0.2);
+  opacity: 0.65;
 }
 
 .resultCount {
@@ -202,18 +203,17 @@
   margin: 0;
 }
 
-/* ── Grid ── */
+/* ── Grid — single col mobile, then 2-col, then 3-col desktop ── */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 16px;
 }
 
-/* ── CTA Banner ── */
+/* ── CTA Banner — mirrors BookingSection treatment ── */
 .ctaBanner {
   background: var(--color-green-700);
-  border-radius: 20px;
-  padding: 36px 28px;
+  padding: 48px 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -222,25 +222,28 @@
 .ctaText {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .ctaTitle {
   font-family: 'PP Fragment Serif', serif;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 400;
   color: var(--color-gold-200);
-  margin: 0;
+  text-transform: uppercase;
   letter-spacing: -0.3px;
+  line-height: 1.1;
+  margin: 0;
 }
 
 .ctaBody {
   font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
   font-size: 15px;
   font-weight: 400;
-  color: rgba(255, 240, 218, 0.8);
+  color: rgba(255, 240, 218, 0.75);
   line-height: 1.55;
   margin: 0;
+  max-width: 520px;
 }
 
 .ctaWhatsapp {
@@ -252,19 +255,17 @@
   font-weight: 600;
   color: var(--color-stone-900);
   background: var(--color-gold-300);
-  padding: 12px 24px;
-  border-radius: 999px;
+  padding: 12px 28px;
+  border-radius: 64px;
   text-decoration: none;
   align-self: flex-start;
+  white-space: nowrap;
   transition: background 180ms ease;
 }
 
-.ctaWhatsapp:hover {
-  background: var(--color-gold-400);
-  color: var(--color-stone-900);
-}
-
+.ctaWhatsapp:hover,
 .ctaWhatsapp:visited {
+  background: var(--color-gold-400);
   color: var(--color-stone-900);
 }
 
@@ -277,25 +278,32 @@
 
 @media (min-width: 1024px) {
   .hero {
-    min-height: 540px;
+    min-height: 815px;
   }
 
   .heroContent {
-    padding: 80px 164px 80px;
+    padding: 0 164px 120px;
     max-width: 1440px;
-    width: 100%;
+    gap: 12px;
   }
 
   .heroTitle {
-    font-size: 60px;
+    font-size: 48px;
+    max-width: 640px;
+  }
+
+  .heroSubtitle {
+    font-size: 18px;
+    max-width: 520px;
   }
 
   .main {
-    padding: 56px 164px 100px;
+    padding: 80px 164px 120px;
   }
 
   .inner {
     max-width: 100%;
+    gap: 56px;
   }
 
   .filterBar {
@@ -304,6 +312,8 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
+    border-bottom: 1px solid var(--color-stone-300);
+    padding-bottom: 24px;
   }
 
   .filterLabel {
@@ -321,23 +331,23 @@
 
   .grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    gap: 16px;
   }
 
   .ctaBanner {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 48px 56px;
+    padding: 64px;
   }
 
-  .ctaText {
-    max-width: 560px;
+  .ctaTitle {
+    font-size: 40px;
   }
 
   .ctaWhatsapp {
     flex-shrink: 0;
     font-size: 16px;
-    padding: 14px 28px;
+    padding: 14px 32px;
   }
 }
