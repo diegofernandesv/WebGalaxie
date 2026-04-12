@@ -64,7 +64,7 @@ const rooms: RoomListing[] = [
     rating: 4.9,
     reviewCount: 76,
     size: 32,
-    description: "Nuestra habitación Deluxe con cama King ofrece mayor espacio y comodidad. Perfecta para parejas.",
+    description: "Habitación Deluxe con cama King, mayor espacio y comodidad. Perfecta para parejas.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge", "coffee"],
     highlights: ["Cama king size premium", "Cafetera Nespresso"],
     images: [imgExterior, imgRoom],
@@ -82,7 +82,7 @@ const rooms: RoomListing[] = [
     rating: 4.7,
     reviewCount: 54,
     size: 36,
-    description: "Espaciosa habitación con tres camas individuales, ideal para grupos o familias.",
+    description: "Habitación con tres camas individuales, ideal para grupos o familias.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge"],
     highlights: ["3 camas individuales", "Zona de trabajo incluida"],
     images: [imgCity, imgRoom, imgUrban],
@@ -136,7 +136,7 @@ const rooms: RoomListing[] = [
     rating: 5.0,
     reviewCount: 18,
     size: 85,
-    description: "Nuestra suite más exclusiva. Dos habitaciones, sala comedor, vista panorámica y atención personalizada.",
+    description: "Nuestra suite más exclusiva. Dos habitaciones, sala comedor, vista panorámica.",
     amenities: ["wifi", "tv", "ac", "shower", "fridge", "coffee", "breakfast"],
     highlights: ["2 habitaciones independientes", "Sala comedor privada", "Check-in prioritario", "Desayuno y cena incluidos"],
     images: [imgCity, imgExterior, imgUrban, imgRoom],
@@ -144,30 +144,21 @@ const rooms: RoomListing[] = [
 ];
 
 type CategoryKey = "all" | "individual" | "deluxe" | "suite" | "familiar";
-type GuestsKey   = "any" | "1" | "2" | "3" | "4+";
 type PriceKey    = "any" | "budget" | "mid" | "premium";
 
-const categoryOptions: { key: CategoryKey; label: string }[] = [
-  { key: "all",        label: "Todas" },
-  { key: "individual", label: "Individual" },
-  { key: "deluxe",     label: "Deluxe" },
-  { key: "suite",      label: "Suite" },
-  { key: "familiar",   label: "Familiar" },
+const categoryOptions: { key: CategoryKey; label: string; icon: string }[] = [
+  { key: "all",        label: "Todas",      icon: "hotel" },
+  { key: "individual", label: "Individual", icon: "single_bed" },
+  { key: "deluxe",     label: "Deluxe",     icon: "bed" },
+  { key: "suite",      label: "Suite",      icon: "king_bed" },
+  { key: "familiar",   label: "Familiar",   icon: "family_restroom" },
 ];
 
-const guestOptions: { key: GuestsKey; label: string }[] = [
-  { key: "any", label: "Cualquiera" },
-  { key: "1",   label: "1 persona" },
-  { key: "2",   label: "2 personas" },
-  { key: "3",   label: "3 personas" },
-  { key: "4+",  label: "4+ personas" },
-];
-
-const priceOptions: { key: PriceKey; label: string; sub: string }[] = [
-  { key: "any",     label: "Cualquier precio", sub: "" },
-  { key: "budget",  label: "Económico",         sub: "$45 – $70" },
-  { key: "mid",     label: "Confort",            sub: "$70 – $110" },
-  { key: "premium", label: "Premium",            sub: "$110+" },
+const priceOptions: { key: PriceKey; label: string; sub: string; icon: string }[] = [
+  { key: "any",     label: "Todos",      sub: "",           icon: "sell" },
+  { key: "budget",  label: "Económico",  sub: "$45 – $70",  icon: "savings" },
+  { key: "mid",     label: "Confort",    sub: "$70 – $110", icon: "credit_card" },
+  { key: "premium", label: "Premium",    sub: "$110+",      icon: "diamond" },
 ];
 
 function matchesPrice(room: RoomListing, key: PriceKey) {
@@ -177,32 +168,26 @@ function matchesPrice(room: RoomListing, key: PriceKey) {
   return room.pricePerNight > 110;
 }
 
-function matchesGuests(room: RoomListing, key: GuestsKey) {
-  if (key === "any") return true;
-  if (key === "4+")  return room.capacity >= 4;
-  return room.capacity >= parseInt(key);
-}
-
 export default function HabitacionesPage() {
   const [category, setCategory] = useState<CategoryKey>("all");
-  const [guests,   setGuests]   = useState<GuestsKey>("any");
+  const [guests,   setGuests]   = useState(0); // 0 = cualquiera
   const [price,    setPrice]    = useState<PriceKey>("any");
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const gridRef = useRef<HTMLDivElement>(null);
 
   const filtered = rooms.filter(
     (r) =>
       (category === "all" || r.category === category) &&
-      matchesGuests(r, guests) &&
+      (guests === 0 || r.capacity >= guests) &&
       matchesPrice(r, price)
   );
 
-  const hasActiveFilters = category !== "all" || guests !== "any" || price !== "any";
+  const hasActiveFilters = category !== "all" || guests !== 0 || price !== "any";
 
   function clearAll() {
     setCategory("all");
-    setGuests("any");
+    setGuests(0);
     setPrice("any");
   }
 
@@ -220,75 +205,92 @@ export default function HabitacionesPage() {
 
   const sidebar = (
     <aside className={styles.sidebar}>
-      <div className={styles.sidebarHeader}>
-        <span className={styles.sidebarTitle}>FILTROS</span>
-        {hasActiveFilters && (
-          <button className={styles.clearAll} onClick={clearAll}>
-            Limpiar
-          </button>
-        )}
-      </div>
 
-      {/* Tipo */}
+      {/* ── Tipo de habitación ── */}
       <div className={styles.filterSection}>
-        <p className={styles.filterSectionTitle}>Tipo</p>
-        <ul className={styles.filterList}>
+        <p className={styles.sectionTitle}>Tipo de habitación</p>
+        <div className={styles.typeGrid}>
           {categoryOptions.map((opt) => (
-            <li key={opt.key}>
-              <button
-                className={`${styles.filterItem} ${category === opt.key ? styles.filterItemActive : ""}`}
-                onClick={() => { setCategory(opt.key); setMobileFiltersOpen(false); }}
-              >
-                <span className={styles.filterItemLabel}>{opt.label}</span>
-                <span className={styles.filterItemCount}>
-                  {opt.key === "all"
-                    ? rooms.length
-                    : rooms.filter((r) => r.category === opt.key).length}
-                </span>
-              </button>
-            </li>
+            <button
+              key={opt.key}
+              className={`${styles.typeChip} ${category === opt.key ? styles.typeChipActive : ""}`}
+              onClick={() => { setCategory(opt.key); setMobileOpen(false); }}
+            >
+              <span className={`ms ${styles.typeChipIcon}`}>{opt.icon}</span>
+              <span className={styles.typeChipLabel}>{opt.label}</span>
+            </button>
           ))}
-        </ul>
+        </div>
       </div>
 
-      <div className={styles.sidebarDivider} />
+      <div className={styles.divider} />
 
-      {/* Huéspedes */}
+      {/* ── Huéspedes — stepper ── */}
       <div className={styles.filterSection}>
-        <p className={styles.filterSectionTitle}>Huéspedes</p>
-        <ul className={styles.filterList}>
-          {guestOptions.map((opt) => (
-            <li key={opt.key}>
-              <button
-                className={`${styles.filterItem} ${guests === opt.key ? styles.filterItemActive : ""}`}
-                onClick={() => { setGuests(opt.key); setMobileFiltersOpen(false); }}
-              >
-                <span className={styles.filterItemLabel}>{opt.label}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <p className={styles.sectionTitle}>Huéspedes</p>
+        <div className={styles.stepper}>
+          <div className={styles.stepperInfo}>
+            <span className={`ms ${styles.stepperIcon}`}>person</span>
+            <div>
+              <p className={styles.stepperLabel}>Personas</p>
+              <p className={styles.stepperValue}>
+                {guests === 0 ? "Cualquiera" : `${guests}${guests === 6 ? "+" : ""} persona${guests !== 1 ? "s" : ""}`}
+              </p>
+            </div>
+          </div>
+          <div className={styles.stepperControls}>
+            <button
+              className={styles.stepperBtn}
+              onClick={() => setGuests((v) => Math.max(0, v - 1))}
+              disabled={guests === 0}
+              aria-label="Reducir"
+            >
+              <span className="ms">remove</span>
+            </button>
+            <span className={styles.stepperCount}>{guests === 0 ? "—" : guests}</span>
+            <button
+              className={styles.stepperBtn}
+              onClick={() => setGuests((v) => Math.min(6, v + 1))}
+              disabled={guests === 6}
+              aria-label="Aumentar"
+            >
+              <span className="ms">add</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div className={styles.sidebarDivider} />
+      <div className={styles.divider} />
 
-      {/* Precio */}
+      {/* ── Precio ── */}
       <div className={styles.filterSection}>
-        <p className={styles.filterSectionTitle}>Precio</p>
-        <ul className={styles.filterList}>
+        <p className={styles.sectionTitle}>Presupuesto</p>
+        <div className={styles.priceGrid}>
           {priceOptions.map((opt) => (
-            <li key={opt.key}>
-              <button
-                className={`${styles.filterItem} ${price === opt.key ? styles.filterItemActive : ""}`}
-                onClick={() => { setPrice(opt.key); setMobileFiltersOpen(false); }}
-              >
-                <span className={styles.filterItemLabel}>{opt.label}</span>
-                {opt.sub && <span className={styles.filterItemSub}>{opt.sub}</span>}
-              </button>
-            </li>
+            <button
+              key={opt.key}
+              className={`${styles.priceCard} ${price === opt.key ? styles.priceCardActive : ""}`}
+              onClick={() => { setPrice(opt.key); setMobileOpen(false); }}
+            >
+              <span className={`ms ${styles.priceCardIcon}`}>{opt.icon}</span>
+              <span className={styles.priceCardLabel}>{opt.label}</span>
+              {opt.sub && <span className={styles.priceCardSub}>{opt.sub}</span>}
+            </button>
           ))}
-        </ul>
+        </div>
       </div>
+
+      {/* ── Footer ── */}
+      {hasActiveFilters && (
+        <>
+          <div className={styles.divider} />
+          <div className={styles.sidebarFooter}>
+            <button className={styles.clearBtn} onClick={clearAll}>
+              Limpiar filtros
+            </button>
+          </div>
+        </>
+      )}
     </aside>
   );
 
@@ -300,54 +302,44 @@ export default function HabitacionesPage() {
       <main className={styles.main}>
         {/* ── Page header ── */}
         <div className={styles.pageHeader}>
-          <div className={styles.pageHeaderText}>
+          <div>
             <h1 className={styles.pageTitle}>HABITACIONES &amp; SUITES</h1>
             <p className={styles.pageSubtitle}>
               Encuentra la habitación perfecta para tu estadía en el corazón de Caracas.
             </p>
           </div>
-
-          {/* Mobile filter toggle */}
           <button
-            className={styles.mobileFilterToggle}
-            onClick={() => setMobileFiltersOpen((v) => !v)}
+            className={styles.mobileToggle}
+            onClick={() => setMobileOpen((v) => !v)}
           >
-            <span className="ms" aria-hidden>tune</span>
+            <span className="ms">tune</span>
             Filtros
-            {hasActiveFilters && <span className={styles.mobileFilterBadge} />}
+            {hasActiveFilters && <span className={styles.mobileBadge} />}
           </button>
         </div>
 
-        {/* ── Mobile filter drawer ── */}
-        {mobileFiltersOpen && (
-          <div className={styles.mobileDrawer}>
-            {sidebar}
-          </div>
-        )}
+        {/* Mobile drawer */}
+        {mobileOpen && <div className={styles.mobileDrawer}>{sidebar}</div>}
 
         <div className={styles.layout}>
-          {/* ── Desktop sidebar ── */}
-          <div className={styles.sidebarWrapper}>
-            {sidebar}
-          </div>
+          {/* Desktop sidebar */}
+          <div className={styles.sidebarWrapper}>{sidebar}</div>
 
-          {/* ── Content ── */}
+          {/* Grid + results */}
           <div className={styles.content}>
-            {/* Result bar */}
             <div className={styles.resultBar}>
               <p className={styles.resultCount}>
                 <strong>{filtered.length}</strong>{" "}
                 {filtered.length === 1 ? "habitación" : "habitaciones"}
               </p>
               {hasActiveFilters && (
-                <button className={styles.clearAllInline} onClick={clearAll}>
-                  <span className="ms" aria-hidden>close</span>
-                  Limpiar filtros
+                <button className={styles.clearInline} onClick={clearAll}>
+                  <span className="ms">close</span>
+                  Limpiar
                 </button>
               )}
             </div>
 
-            {/* Grid */}
             {filtered.length > 0 ? (
               <div className={styles.grid} ref={gridRef}>
                 {filtered.map((room) => (
@@ -359,27 +351,18 @@ export default function HabitacionesPage() {
                 <span className={`ms ${styles.emptyIcon}`}>search_off</span>
                 <p className={styles.emptyTitle}>Sin resultados</p>
                 <p className={styles.emptyBody}>Prueba con otros filtros.</p>
-                <button className={styles.emptyBtn} onClick={clearAll}>
-                  Ver todas las habitaciones
-                </button>
+                <button className={styles.emptyBtn} onClick={clearAll}>Ver todas</button>
               </div>
             )}
 
-            {/* CTA banner */}
             <div className={styles.ctaBanner}>
-              <div className={styles.ctaText}>
+              <div>
                 <h2 className={styles.ctaTitle}>¿NO ENCUENTRAS LO QUE BUSCAS?</h2>
                 <p className={styles.ctaBody}>
-                  Contáctanos directamente por WhatsApp y te ayudamos a encontrar
-                  la opción perfecta para tu estadía.
+                  Contáctanos directamente y te ayudamos a encontrar la opción perfecta.
                 </p>
               </div>
-              <a
-                href="https://wa.me/584242330508"
-                className={styles.ctaWhatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://wa.me/584242330508" className={styles.ctaBtn} target="_blank" rel="noopener noreferrer">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                 </svg>
